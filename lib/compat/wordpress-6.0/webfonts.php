@@ -16,14 +16,7 @@
  * @return WP_Webfonts Instance of the controller.
  */
 function wp_webfonts() {
-	static $instance;
-
-	if ( ! $instance instanceof WP_Webfonts ) {
-		$instance = new WP_Webfonts();
-		$instance->init();
-	}
-
-	return $instance;
+	return WP_Webfonts::get_instance();
 }
 
 /**
