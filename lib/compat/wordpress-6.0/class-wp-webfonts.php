@@ -105,7 +105,9 @@ class WP_Webfonts {
 			return false;
 		}
 
-		$font = $this->validate_font( $font );
+		$font['id'] = $id;
+		$font       = $this->validate_font( $font );
+
 		if ( $font ) {
 			self::$registered_webfonts[ $id ] = $font;
 		}
@@ -124,7 +126,9 @@ class WP_Webfonts {
 		}
 
 		if ( $font ) {
-			$font                           = $this->validate_font( $font );
+			$font['id'] = $id;
+			$font       = $this->validate_font( $font );
+
 			self::$enqueued_webfonts[ $id ] = $font;
 		} elseif ( isset( self::$registered_webfonts[ $id ] ) ) {
 			self::$enqueued_webfonts[ $id ] = self::$registered_webfonts[ $id ];
@@ -145,6 +149,7 @@ class WP_Webfonts {
 		$font = wp_parse_args(
 			$font,
 			array(
+				'id'           => '',
 				'provider'     => 'local',
 				'font-family'  => '',
 				'font-style'   => 'normal',
@@ -206,6 +211,7 @@ class WP_Webfonts {
 			'unicode-range',
 
 			// Exceptions.
+			'id',
 			'provider',
 		);
 
