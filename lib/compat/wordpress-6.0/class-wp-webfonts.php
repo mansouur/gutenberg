@@ -9,7 +9,6 @@
  * Class WP_Webfonts
  */
 class WP_Webfonts {
-	private static $instance = null;
 	/**
 	 * An array of registered webfonts.
 	 *
@@ -34,26 +33,9 @@ class WP_Webfonts {
 	private $stylesheet_handle = '';
 
 	/**
-	 * Return an instance of the WP_Webfonts class, or create one if none exist yet.
-	 *
-	 * @since 6.0.0
-	 *
-	 * @return WP_Webfonts|null
-	 */
-	public static function get_instance() {
-		if ( null === self::$instance ) {
-			self::$instance = new WP_Webfonts();
-			self::$instance->init();
-		}
-
-		return self::$instance;
-	}
-
-	/**
 	 * Init.
 	 */
 	public function init() {
-
 		// Register default providers.
 		$this->register_provider( 'local', 'WP_Webfonts_Provider_Local' );
 

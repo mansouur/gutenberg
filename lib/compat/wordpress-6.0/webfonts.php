@@ -8,6 +8,19 @@
  * @subpackage Webfonts
  */
 
+class _WP_Webfonts_Singleton {
+	private static $instance = null;
+
+	public static function get_instance() {
+		if ( null === self::$instance ) {
+			self::$instance = new WP_Webfonts();
+			self::$instance->init();
+		}
+
+		return self::$instance;
+	}
+}
+
 /**
  * Instantiates the webfonts controller, if not already set, and returns it.
  *
@@ -16,7 +29,7 @@
  * @return WP_Webfonts Instance of the controller.
  */
 function wp_webfonts() {
-	return WP_Webfonts::get_instance();
+	return _WP_Webfonts_Singleton::get_instance();
 }
 
 /**
