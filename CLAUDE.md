@@ -117,3 +117,43 @@ C:\Users\manso\OneDrive\Documents\Flutter Sanity projects\alsharif-gifts\CLAUDE.
 ثم في Claude Code اكتب:
 ```
 Read CLAUDE.md and start building the project
+
+## Flutter App
+المسار: C:\Users\manso\OneDrive\Documents\Flutter Sanity projects\alsharif_gifts_app
+اسم المشروع: alsharif_gifts_app
+
+## Sanity Project Details
+Project ID: plo63gzr
+Dataset: production
+API Version: 2024-01-01
+
+## Flutter Dependencies المطلوبة
+dio: ^5.4.0
+cached_network_image: ^3.3.1
+carousel_slider: ^4.2.1
+shimmer: ^3.0.0
+go_router: ^13.0.0
+provider: ^6.1.1
+
+## ثم في Claude Code اكتب هذا بالضبط
+```
+I have a Flutter app at:
+C:\Users\manso\OneDrive\Documents\Flutter Sanity projects\alsharif_gifts_app
+
+And a Sanity CMS project with:
+- Project ID: plo63gzr
+- Dataset: production
+- Schemas: product, category, homePage, heroBanner, saleBanner, featuredProducts
+
+Please build the complete Flutter app structure:
+1. lib/core/constants.dart → Sanity config
+2. lib/core/theme.dart → app colors and theme (Arabic RTL)
+3. lib/models/ → product and category models
+4. lib/services/sanity_service.dart → all GROQ queries
+5. lib/screens/ → home, category, product list, product detail, sale screens
+6. lib/widgets/ → product card, hero banner, category card, sale banner
+7. main.dart → with RTL Arabic support and bottom navigation
+8. pubspec.yaml → add all required dependencies
+
+The app is in Arabic (RTL), targeting Android only.
+No payment — browsing only.
